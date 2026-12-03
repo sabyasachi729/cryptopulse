@@ -1,0 +1,53 @@
+{
+    "configurations": [
+        {
+            "args": [
+                "run",
+                "--source",
+                "api"
+            ],
+            "console": "integratedTerminal",
+            "name": "Run pipeline (live API)",
+            "program": "${workspaceFolder}/main.py",
+            "request": "launch",
+            "type": "debugpy"
+        },
+        {
+            "args": [
+                "init-db"
+            ],
+            "console": "integratedTerminal",
+            "name": "Init database",
+            "program": "${workspaceFolder}/main.py",
+            "request": "launch",
+            "type": "debugpy"
+        },
+        {
+            "args": [
+                "setup-postgres"
+            ],
+            "console": "integratedTerminal",
+            "name": "Setup PostgreSQL",
+            "program": "${workspaceFolder}/main.py",
+            "request": "launch",
+            "type": "debugpy"
+        },
+        {
+            "args": [
+                "generate-messy",
+                "--count",
+                "20",
+                "--corruption-pct",
+                "0.5",
+                "--seed",
+                "99"
+            ],
+            "console": "integratedTerminal",
+            "name": "Generate messy data",
+            "program": "${workspaceFolder}/main.py",
+            "request": "launch",
+            "type": "debugpy"
+        }
+    ],
+    "version": "0.2.0"
+}

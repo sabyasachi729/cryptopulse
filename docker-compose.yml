@@ -1,0 +1,33 @@
+# CryptoPulse — docker-compose
+# Docker is NOT needed to run CryptoPulse locally. Run it directly with:
+#   python main.py init-db && python main.py run
+# This file is only for containerised deployments (app + PostgreSQL).
+# No real credentials belong in this file: set POSTGRES_PASSWORD and
+# DATABASE_URL via an environment variable / .env file outside the
+# project before using this in any shared environment.
+
+services:
+  app:
+    build: .
+    environment:
+      DATABASE_URL: ${DATABASE_URL:-postgresql+psycopg://cryptopulse:${POSTGRES_PASSWORD}@db:5432/cryptopulse}
+    depends_on:
+      - db
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+      - ./reports:/app/reports
+
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: cryptopulse
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD before starting}
+      POSTGRES_DB: cryptopulse
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+volumes:
+  pgdata:

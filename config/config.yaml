@@ -1,0 +1,54 @@
+# CryptoPulse default configuration.
+# Values here are the defaults. Environment variables and a local .env file
+# at the project root override them (see src/cryptopulse/config.py).
+# Never put real credentials in this file.
+
+# Coins to track (CoinGecko ids).
+coins:
+  - bitcoin
+  - ethereum
+  - solana
+  - dogecoin
+  - ripple
+
+# Quote currency for market data.
+currency: usd
+
+# CoinGecko API.
+api_base_url: https://api.coingecko.com/api/v3
+timeout_seconds: 15
+max_retries: 3
+backoff_factor: 2.0
+# Free-tier polite rate limit (calls per minute).
+rate_limit_calls_per_minute: 30
+
+# Database connection string. Null means the default SQLite file
+# data/cryptopulse.db under the project root. Set DATABASE_URL to use
+# PostgreSQL (e.g. postgresql+psycopg://user:pass@localhost:5432/cryptopulse).
+database_url: null
+
+# Number of records processed per batch.
+batch_size: 100
+
+# Minutes between scheduled ingestion runs.
+schedule_interval_minutes: 5
+
+# Live-data window: price rows collected more than this many minutes ago
+# are deleted at the end of each run, so the queries always run on fresh
+# data. 0 keeps everything forever (no pruning).
+retention_minutes: 5
+
+# Data directories (relative to the project root).
+data_dir: data
+raw_dir: data/raw
+synthetic_dir: data/synthetic
+processed_dir: data/processed
+quarantine_dir: data/quarantine
+logs_dir: logs
+reports_dir: reports
+
+# Validation warning thresholds (warnings only, never rejections).
+# Absolute 24h price-change % above this triggers a WARN.
+warn_price_change_pct: 50.0
+# Warn when a coin's market cap is below its current price.
+warn_market_cap_below_price: true

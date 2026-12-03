@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cryptopulse"
+version = "1.0.0"
+description = "CryptoPulse — a cryptocurrency data engineering platform"
+requires-python = ">=3.12"
+dependencies = [
+    "requests",
+    "pandas",
+    "sqlalchemy",
+    "psycopg[binary]",
+    "pydantic",
+    "schedule",
+    "python-dotenv",
+    "pyyaml",
+]
+
+[project.scripts]
+cryptopulse = "main:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

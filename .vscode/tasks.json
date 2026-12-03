@@ -1,0 +1,47 @@
+{
+    "tasks": [
+        {
+            "command": "pip install -r requirements.txt",
+            "label": "Install dependencies",
+            "problemMatcher": [],
+            "type": "shell"
+        },
+        {
+            "command": "python main.py setup-postgres",
+            "label": "Setup PostgreSQL (optional)",
+            "problemMatcher": [],
+            "type": "shell"
+        },
+        {
+            "command": "python main.py init-db",
+            "label": "Init database",
+            "problemMatcher": [],
+            "type": "shell"
+        },
+        {
+            "command": "python main.py run --source api",
+            "label": "Run pipeline (live API)",
+            "problemMatcher": [],
+            "type": "shell"
+        },
+        {
+            "command": "python main.py generate-messy --count 20 --corruption-pct 0.5 --seed 99",
+            "label": "Generate messy data",
+            "problemMatcher": [],
+            "type": "shell"
+        },
+        {
+            "command": "python -m pytest tests -q",
+            "label": "Run tests",
+            "problemMatcher": [],
+            "type": "shell"
+        },
+        {
+            "command": "python main.py report",
+            "label": "Show recent runs",
+            "problemMatcher": [],
+            "type": "shell"
+        }
+    ],
+    "version": "2.0.0"
+}

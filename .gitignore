@@ -1,0 +1,49 @@
+# CryptoPulse .gitignore — never commit secrets, databases, logs,
+# reports, or generated datasets.
+
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Databases and dumps
+*.db
+*.sqlite
+*.sqlite3
+*.dump
+*.sql.gz
+
+# Generated data (raw, synthetic, processed, quarantine)
+data/raw/*
+data/synthetic/*
+data/processed/*
+data/quarantine/*
+!data/raw/.gitkeep
+!data/synthetic/.gitkeep
+!data/processed/.gitkeep
+!data/quarantine/.gitkeep
+
+# Logs and reports
+logs/*
+reports/*
+!logs/.gitkeep
+!reports/.gitkeep
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

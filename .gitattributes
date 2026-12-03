@@ -1,0 +1,7 @@
+# GitHub's Linguist treats SQL, YAML and JSON as "data" languages and
+# leaves them out of the language bar by default. These overrides count
+# them in the bar.
+*.sql linguist-detectable=true
+*.yaml linguist-detectable=true
+*.yml linguist-detectable=true
+*.json linguist-detectable=true
